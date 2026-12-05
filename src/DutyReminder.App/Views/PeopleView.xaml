@@ -68,9 +68,9 @@
                                 </Grid.ColumnDefinitions>
                                 <Border Width="38" Height="38" CornerRadius="19" Background="{StaticResource PrimarySoftBrush}"
                                         VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold"
+                                    <TextBlock Text="{Binding Initial}" FontSize="15" FontWeight="SemiBold"
                                                Foreground="{StaticResource PrimaryBrush}" HorizontalAlignment="Center"
-                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="36" />
+                                               VerticalAlignment="Center" />
                                 </Border>
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="12,0,8,0">
                                     <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" />

@@ -73,6 +73,9 @@
 - [x] 计算属性（ActivePeople / EnabledTasks / EnabledPeriods / EnabledRules / EffectiveEnd）
       加 `[JsonIgnore]`，避免写入数据文件
 - [x] "预览提醒"在没有当天值日时自动顺延到最近有值日的一天（不再展示空白窗口）
+- [x] 修复蓝底按钮文字显示为黑色的问题（全局隐式 TextBlock 样式覆盖了控件自身的 Foreground），
+      主按钮 / 成功按钮 / 危险按钮 / 大按钮统一为加粗白字，蓝底胶囊选中态同样为白字
+- [x] 人员列表头像圆圈只显示姓名首字，避免"张…"这类截断；"退出程序"恢复为设计上的深红色
 
 ---
 

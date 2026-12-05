@@ -21,6 +21,18 @@ public sealed class PersonRowViewModel : ObservableObject
 
     public string Name => string.IsNullOrWhiteSpace(Person.Name) ? "（未命名）" : Person.Name;
 
+    /// <summary>头像圆圈中显示的首字，避免三字姓名被截断成"张…"。</summary>
+    public string Initial
+    {
+        get
+        {
+            var name = Name;
+            if (string.IsNullOrEmpty(name)) return "?";
+            var length = char.IsHighSurrogate(name[0]) && name.Length > 1 ? 2 : 1;
+            return name[..length];
+        }
+    }
+
     public string Note => string.IsNullOrWhiteSpace(Person.Note) ? "—" : Person.Note;
 
     public bool IsActive => Person.IsActive;
