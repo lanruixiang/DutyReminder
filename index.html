@@ -215,9 +215,58 @@
   .dl-card.baidu .dl-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
   .dl-btn svg{width:20px;height:20px;flex:none}
   .dl-note{font-size:12.5px;color:var(--ink-3);margin-top:8px}
-  .placeholder-hint{
-    margin:28px auto 0;max-width:920px;text-align:center;font-size:13px;color:var(--ink-3);
-    border:1px dashed #cbd5e1;border-radius:12px;padding:12px 18px;background:rgba(255,255,255,.6);
+  .is-hidden{display:none!important}
+  .must-ack{
+    display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;
+    padding:6px 14px;border-radius:999px;background:#fef3c7;border:1px solid #fcd34d;
+    color:#92400e;font-size:13.5px;font-weight:700;
+  }
+  .must-ack.confirmed{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+
+  /* ---------- 免责声明 ---------- */
+  .disclaimer{
+    max-width:920px;margin:0 auto;background:#fffbeb;
+    border:2px solid #f59e0b;border-radius:var(--radius);
+    box-shadow:0 24px 60px -30px rgba(180,83,9,.6);overflow:hidden;
+  }
+  .disclaimer-bar{
+    display:flex;align-items:center;gap:12px;background:#b45309;color:#fff;
+    padding:14px 24px;font-weight:800;font-size:16px;letter-spacing:.02em;
+  }
+  .disclaimer-bar svg{width:22px;height:22px;flex:none}
+  .disclaimer-body{padding:28px 30px 30px}
+  .disclaimer h3{margin:0 0 14px;font-size:clamp(20px,2.6vw,26px);line-height:1.4;color:#7c2d12}
+  .key-point{
+    margin:0 0 18px;padding:16px 18px;background:#fff;
+    border:1px solid #fcd34d;border-left:5px solid #f59e0b;border-radius:10px;
+    font-size:17px;font-weight:700;color:#7c2d12;line-height:1.65;
+  }
+  .key-point strong{color:#b91c1c;text-decoration:underline;text-underline-offset:3px}
+  .disclaimer ul{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:10px}
+  .disclaimer li{position:relative;padding-left:28px;font-size:14.5px;color:#78350f}
+  .disclaimer li::before{
+    content:"";position:absolute;left:6px;top:9px;width:7px;height:7px;border-radius:50%;background:#f59e0b;
+  }
+  .ack{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:16px 18px}
+  .ack label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:15px;font-weight:600;color:#7c2d12}
+  .ack input{width:22px;height:22px;margin:1px 0 0;accent-color:#b45309;flex:none;cursor:pointer}
+  .ack-btn{
+    margin-top:16px;width:100%;min-height:60px;border-radius:12px;border:1px solid #c2410c;
+    background:#c2410c;color:#fff;font-size:17px;font-weight:800;letter-spacing:.02em;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    transition:background .15s ease,transform .15s ease;
+  }
+  .ack-btn svg{width:20px;height:20px;flex:none}
+  .ack-btn:hover:not(:disabled){background:#9a3412}
+  .ack-btn:active:not(:disabled){transform:translateY(1px)}
+  .ack-btn:disabled{background:#e5e7eb;border-color:#d1d5db;color:#9ca3af;cursor:not-allowed}
+  .ack-hint{margin:10px 0 0;font-size:12.5px;color:#92400e;text-align:center}
+  .download-grid.reveal{animation:reveal .45s ease both}
+  @keyframes reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (max-width:640px){
+    .disclaimer-body{padding:22px 20px 24px}
+    .disclaimer-bar{font-size:15px;padding:12px 18px}
+    .key-point{font-size:16px}
   }
   @media (max-width:720px){
     .download-grid{grid-template-columns:1fr}
@@ -437,10 +486,45 @@
       <div class="download-head">
         <p class="eyebrow">Download</p>
         <h2>下载 v1.0.0</h2>
+        <p class="must-ack" id="must-ack">⚠ 下载链接需先确认免责声明后才会显示</p>
         <p>解压后直接双击 <code>DutyReminder.exe</code> 即可运行，无需安装 .NET 运行时。两个下载源内容相同，任选其一。</p>
       </div>
 
-      <div class="download-grid">
+      <!-- 免责声明：勾选并确认后才显示下载 -->
+      <div class="disclaimer" id="disclaimer">
+        <div class="disclaimer-bar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+          下载前必读 · 免责声明
+        </div>
+        <div class="disclaimer-body">
+          <h3>本软件的全部代码由 AI 编写，没有任何人类参与开发</h3>
+          <p class="key-point">
+            本项目的<strong>需求文档、架构设计、全部源代码、测试与发布脚本均由人工智能生成</strong>，
+            没有人类开发者参与编写、修改或审查代码。发布者仅提出需求并执行发布操作。
+          </p>
+          <ul>
+            <li>AI 生成的代码可能包含未知缺陷或安全风险。如需用于重要场景，请自行或委托他人审查源代码后再运行。</li>
+            <li>本软件按「现状」提供，不附带任何明示或暗示的担保，包括但不限于适销性、特定用途适用性与无侵权担保。</li>
+            <li>不保证软件无缺陷，也不保证计算结果（如值日安排、轮换顺序）完全正确，请自行核对后再用于实际教学场景。</li>
+            <li>因使用或无法使用本软件导致的任何数据丢失、值日安排错误、教学事故或其他直接、间接损失，均由使用者自行承担。</li>
+            <li>建议先在非关键设备上试用，并定期备份 <code>%LOCALAPPDATA%\DutyReminder</code> 中的数据。</li>
+            <li>本软件完全离线运行，不联网、不上传数据；在校园设备上使用前，请自行确认符合所在学校的管理规定。</li>
+          </ul>
+          <div class="ack">
+            <label for="ack-check">
+              <input type="checkbox" id="ack-check">
+              <span>我已阅读并理解上述免责声明，知晓本软件完全由 AI 编写、不提供任何担保，并自愿承担使用风险。</span>
+            </label>
+            <button class="ack-btn" id="ack-btn" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span id="ack-btn-text">请先勾选上方确认项</span>
+            </button>
+            <p class="ack-hint">勾选后按钮变为可点击，点击确认后才会显示下方的下载链接。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="download-grid is-hidden" id="download-content">
         <!-- GitHub 下载源 -->
         <article class="dl-card github">
           <span class="dl-tag">推荐 · GitHub</span>
@@ -625,6 +709,35 @@
     document.querySelectorAll('a[href="#"]').forEach(function(a){
       a.addEventListener('click', function(e){ e.preventDefault(); });
     });
+
+    // 免责声明：勾选并点击确认后才显示下载分区
+    var ackCheck = document.getElementById('ack-check');
+    var ackBtn = document.getElementById('ack-btn');
+    var ackBtnText = document.getElementById('ack-btn-text');
+    var disclaimer = document.getElementById('disclaimer');
+    var downloadContent = document.getElementById('download-content');
+
+    if (ackCheck && ackBtn && disclaimer && downloadContent) {
+      ackCheck.addEventListener('change', function(){
+        ackBtn.disabled = !ackCheck.checked;
+        ackBtnText.textContent = ackCheck.checked ? '我已知晓，显示下载链接' : '请先勾选上方确认项';
+      });
+
+      ackBtn.addEventListener('click', function(){
+        if (!ackCheck.checked) return;
+        disclaimer.classList.add('is-hidden');
+        downloadContent.classList.remove('is-hidden');
+        downloadContent.classList.add('reveal');
+        var chip = document.getElementById('must-ack');
+        if (chip) {
+          chip.textContent = '✓ 已确认免责声明';
+          chip.classList.add('confirmed');
+        }
+        downloadContent.scrollIntoView({behavior: 'smooth', block: 'center'});
+        var firstBtn = downloadContent.querySelector('.dl-btn');
+        if (firstBtn) { firstBtn.focus({preventScroll: true}); }
+      });
+    }
   })();
 </script>
 </body>
