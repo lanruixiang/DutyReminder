@@ -69,26 +69,32 @@ dotnet run --project src\DutyReminder.App
 ## 五、发布
 
 ```powershell
+# 默认版本号 1.0.0，正式包名为 dist\DutyReminder_v1.0.0.zip
 powershell -ExecutionPolicy Bypass -File scripts\publish.ps1
+
+# 也可以指定版本号
+powershell -ExecutionPolicy Bypass -File scripts\publish.ps1 -Version 1.0.1
 ```
 
 输出：
 
 ```
 dist/
-├── DutyReminder/            # 自包含运行目录（DutyReminder.exe + 运行时 + Assets）
+├── DutyReminder/              # 自包含运行目录（DutyReminder.exe + 运行时 + Assets）
 │   ├── DutyReminder.exe
 │   ├── Assets/default.wav
 │   ├── Assets/app.ico
 │   └── README.txt
-└── DutyReminder.zip         # 发给老师的正式发布包
+└── DutyReminder_v1.0.0.zip    # 发给老师的正式发布包（文件名带版本号）
 ```
 
 发布后建议跑一次发布包验证（解压到临时目录、启动、校验数据与日志、走正常退出）：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\verify-package.ps1
+powershell -ExecutionPolicy Bypass -File scripts\verify-package.ps1 -Zip dist\DutyReminder_v1.0.0.zip
 ```
+
+> 发布页（静态网页）保存在 `page` 分支，只包含 `index.html` 与截图，可直接部署到网站根目录。
 
 ## 六、数据保存位置
 

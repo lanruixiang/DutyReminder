@@ -152,7 +152,7 @@
 | --- | --- | --- |
 | Release 构建 | `dotnet build DutyReminder.slnx -c Release` | ✅ 0 个错误、0 个警告 |
 | 自动化测试 | `dotnet test DutyReminder.slnx -c Release` | ✅ 39 + 16 = 55 项全部通过 |
-| 发布打包 | `powershell -File scripts\publish.ps1` | ✅ dist\DutyReminder（280 个文件）+ dist\DutyReminder.zip（65.4 MB） |
+| 发布打包 | `powershell -File scripts\publish.ps1 -Version 1.0.0` | ✅ dist\DutyReminder（280 个文件）+ dist\DutyReminder_v1.0.0.zip（65.4 MB） |
 | 发布包验证 | `powershell -File scripts\verify-package.ps1` | ✅ 见下表 |
 
 发布包验证输出摘要：
@@ -176,7 +176,8 @@ data.bak.json 存在：True
 交付物位置：
 
 - 可执行目录：`dist\DutyReminder\`（含 DutyReminder.exe、Assets\、README.txt）
-- 发布压缩包：`dist\DutyReminder.zip`
+- 发布压缩包：`dist\DutyReminder_v1.0.0.zip`
+- 发布页面：`page` 分支（仅含 index.html + 截图，可直接部署到网站）
 - 使用说明：`docs\README.txt`（同时复制到发布包根目录）
 - 开发者文档：`README.md`
 - 验证截图：`docs\screenshots\`（首页、值日表预览、提醒窗口、特殊日期、临时调整、托盘菜单）
