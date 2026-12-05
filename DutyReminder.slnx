@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DutyReminder.App/DutyReminder.App.csproj" />
+    <Project Path="src/DutyReminder.Core/DutyReminder.Core.csproj" />
+    <Project Path="src/DutyReminder.Infrastructure/DutyReminder.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DutyReminder.Core.Tests/DutyReminder.Core.Tests.csproj" />
+    <Project Path="tests/DutyReminder.Infrastructure.Tests/DutyReminder.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>

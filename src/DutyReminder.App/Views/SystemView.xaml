@@ -1,0 +1,109 @@
+<UserControl x:Class="DutyReminder.App.Views.SystemView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:DutyReminder.App.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:SystemViewModel}"
+             d:DesignHeight="700" d:DesignWidth="1000">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                <Border Style="{StaticResource Card}" Padding="22">
+                    <StackPanel>
+                        <TextBlock Text="开机自启动" Style="{StaticResource SectionTitleText}" />
+                        <TextBlock Text="登录 Windows 后自动在后台运行，不需要管理员权限。"
+                                   Style="{StaticResource SecondaryText}" Margin="0,4,0,14" />
+                        <CheckBox Content="开机时自动启动值日提醒助手" IsChecked="{Binding AutoStartEnabled}" />
+                        <TextBlock Text="{Binding AutoStartStatus}" Style="{StaticResource CaptionText}" Margin="0,10,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Padding="22" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="暂停提醒" Style="{StaticResource SectionTitleText}" />
+                        <TextBlock Text="{Binding PauseStatus}" Style="{StaticResource SecondaryText}" Margin="0,4,0,12" />
+                        <WrapPanel>
+                            <Button Content="{Binding PauseButtonText}" Style="{StaticResource PrimaryButton}"
+                                    Command="{Binding TogglePauseCommand}" MinWidth="130" Margin="0,0,10,8" />
+                            <Button Content="暂停 1 小时" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding PauseOneHourCommand}" MinWidth="120" Margin="0,0,10,8" />
+                            <Button Content="暂停到今天结束" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding PauseTodayCommand}" MinWidth="150" Margin="0,0,10,8" />
+                            <Button Content="立即恢复" Style="{StaticResource SoftButton}" Command="{Binding ResumeCommand}"
+                                    MinWidth="120" Margin="0,0,10,8" />
+                        </WrapPanel>
+                        <TextBlock Text="暂停期间程序仍在后台运行，只是不再自动弹出提醒窗口。"
+                                   Style="{StaticResource CaptionText}" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Padding="22" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="数据备份与恢复" Style="{StaticResource SectionTitleText}" />
+                        <TextBlock Text="{Binding DataDirectory}" Style="{StaticResource CaptionText}" Margin="0,6,0,10" />
+                        <TextBlock Text="{Binding DataFilePath}" Style="{StaticResource CaptionText}" Margin="0,0,0,12" />
+                        <WrapPanel>
+                            <Button Content="立即备份" Style="{StaticResource PrimaryButton}" Command="{Binding BackupCommand}"
+                                    MinWidth="120" Margin="0,0,10,8" />
+                            <Button Content="从备份恢复" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding RestoreCommand}" MinWidth="130" Margin="0,0,10,8" />
+                            <Button Content="打开数据目录" Style="{StaticResource GhostButton}"
+                                    Command="{Binding OpenDataFolderCommand}" MinWidth="130" Margin="0,0,10,8" />
+                            <Button Content="打开备份目录" Style="{StaticResource GhostButton}"
+                                    Command="{Binding OpenBackupFolderCommand}" MinWidth="130" Margin="0,0,10,8" />
+                        </WrapPanel>
+                        <TextBlock Text="每次保存都会自动保留上一版本，并每天生成一份日期备份。"
+                                   Style="{StaticResource CaptionText}" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                <Border Style="{StaticResource Card}" Padding="22">
+                    <StackPanel>
+                        <TextBlock Text="日志与诊断" Style="{StaticResource SectionTitleText}" />
+                        <TextBlock Text="{Binding LogDirectory}" Style="{StaticResource CaptionText}" Margin="0,6,0,12" />
+                        <WrapPanel>
+                            <Button Content="打开日志目录" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding OpenLogFolderCommand}" MinWidth="140" Margin="0,0,10,8" />
+                            <Button Content="检查配置" Style="{StaticResource SoftButton}" Command="{Binding ValidateCommand}"
+                                    MinWidth="120" Margin="0,0,10,8" />
+                            <Button Content="刷新" Style="{StaticResource GhostButton}" Command="{Binding RefreshCommand}"
+                                    MinWidth="90" Margin="0,0,10,8" />
+                        </WrapPanel>
+                        <TextBlock Text="{Binding Message}" Style="{StaticResource SecondaryText}" Margin="0,10,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Padding="22" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="程序信息" Style="{StaticResource SectionTitleText}" />
+                        <TextBlock Text="{Binding VersionText}" FontSize="15" Margin="0,8,0,0" />
+                        <TextBlock Text="{Binding RuntimeText}" Style="{StaticResource CaptionText}" Margin="0,4,0,0" />
+                        <TextBlock Text="{Binding PeopleSummary}" Style="{StaticResource CaptionText}" Margin="0,8,0,0" />
+                        <TextBlock Text="{Binding LastModifiedText}" Style="{StaticResource CaptionText}" Margin="0,4,0,0" />
+                        <Separator />
+                        <TextBlock Style="{StaticResource CaptionText}"
+                                   Text="• 同一时间只会运行一个程序实例。&#10;• 关闭主窗口后程序会隐藏在系统托盘继续运行。&#10;• 如需完全退出，请使用托盘菜单的「退出程序」或左下角的「退出程序」。" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SoftCard}" Padding="18" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="数据安全" Style="{StaticResource CardTitleText}" FontSize="15" />
+                        <TextBlock Style="{StaticResource CaptionText}" Margin="0,6,0,0"
+                                   Text="数据保存在当前 Windows 用户的应用数据目录，不会写入 Program Files。保存时先生成临时文件再原子替换，保存失败不会破坏旧数据。建议定期点击「立即备份」并复制到 U 盘。" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

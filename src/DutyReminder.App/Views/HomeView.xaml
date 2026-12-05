@@ -1,0 +1,258 @@
+<UserControl x:Class="DutyReminder.App.Views.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:DutyReminder.App.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:HomeViewModel}"
+             d:DesignHeight="700" d:DesignWidth="1000">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- 概览卡片 -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="当前时间" Style="{StaticResource SecondaryText}" />
+                    <TextBlock Text="{Binding ClockText}" FontSize="40" FontWeight="SemiBold" Margin="0,6,0,0" />
+                    <TextBlock Text="{Binding DateText}" Style="{StaticResource SecondaryText}" Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="5,0,5,0">
+                <StackPanel>
+                    <TextBlock Text="提醒状态" Style="{StaticResource SecondaryText}" />
+                    <TextBlock Text="{Binding StatusText}" FontSize="28" FontWeight="SemiBold" Margin="0,10,0,0" />
+                    <TextBlock Text="{Binding StatusDetail}" Style="{StaticResource SecondaryText}" Margin="0,4,0,0" />
+                    <TextBlock Margin="0,8,0,0" FontSize="14">
+                        <Run Text="下一次提醒：" Foreground="#97A0B2" />
+                        <Run Text="{Binding NextReminderText, Mode=OneWay}" FontWeight="SemiBold" />
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource Card}" Margin="10,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="今日完成情况" Style="{StaticResource SecondaryText}" />
+                    <TextBlock Text="{Binding ProgressText}" FontSize="24" FontWeight="SemiBold" Margin="0,12,0,0"
+                               TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                        <Button Content="预览提醒" Style="{StaticResource SoftButton}" Command="{Binding PreviewCommand}"
+                                MinWidth="110" Margin="0,0,10,0" />
+                        <Button Content="{Binding PauseButtonText}" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding TogglePauseCommand}" MinWidth="110" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="*" MinWidth="320" />
+            </Grid.ColumnDefinitions>
+
+            <!-- 今日安排 -->
+            <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,10,0" Padding="20">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Margin="0,0,0,12">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="今日值日安排" Style="{StaticResource SectionTitleText}" />
+                            <Border Background="{StaticResource DangerSoftBrush}" CornerRadius="10" Padding="10,3"
+                                    Margin="12,4,0,0" VerticalAlignment="Center"
+                                    Visibility="{Binding HasWarnings, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="有配置提示" FontSize="12.5" Foreground="{StaticResource DangerBrush}" />
+                            </Border>
+                        </StackPanel>
+                        <Button Content="打开值日表" Style="{StaticResource GhostButton}" HorizontalAlignment="Right"
+                                Command="{Binding OpenScheduleCommand}" MinHeight="38" FontSize="14" />
+                    </Grid>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding Periods}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource SoftCard}" Margin="0,0,4,12" Padding="18,16">
+                                        <StackPanel>
+                                            <Grid>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="SemiBold" />
+                                                    <TextBlock Text="{Binding TimeRange}" Style="{StaticResource SecondaryText}"
+                                                               Margin="12,3,0,0" VerticalAlignment="Center" />
+                                                    <Border Background="{StaticResource PrimarySoftBrush}" CornerRadius="9"
+                                                            Padding="9,2" Margin="10,2,0,0" VerticalAlignment="Center">
+                                                        <TextBlock Text="进行中" FontSize="12" Foreground="{StaticResource PrimaryBrush}"
+                                                                   Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}" />
+                                                    </Border>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                                    <TextBlock Text="{Binding ProgressText}" Style="{StaticResource SecondaryText}"
+                                                               VerticalAlignment="Center" Margin="0,0,10,0" />
+                                                    <Border CornerRadius="9" Padding="10,3" VerticalAlignment="Center">
+                                                        <Border.Style>
+                                                            <Style TargetType="Border">
+                                                                <Setter Property="Background" Value="{StaticResource PrimarySoftBrush}" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsSkipped}" Value="True">
+                                                                        <Setter Property="Background" Value="#EEF1F6" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Border.Style>
+                                                        <TextBlock Text="{Binding StateText}" FontSize="12.5" FontWeight="SemiBold">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock">
+                                                                    <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsSkipped}" Value="True">
+                                                                            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                    </Border>
+                                                </StackPanel>
+                                            </Grid>
+
+                                            <TextBlock Text="{Binding SkipReason}" Style="{StaticResource SecondaryText}"
+                                                       Margin="0,6,0,0" />
+
+                                            <ItemsControl ItemsSource="{Binding Tasks}" Margin="0,8,0,0">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Grid Margin="0,4,0,0">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="150" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock Text="{Binding TaskName}" FontSize="15" FontWeight="SemiBold"
+                                                                       VerticalAlignment="Center" />
+                                                            <TextBlock Grid.Column="1" Text="{Binding PeopleText}" FontSize="15"
+                                                                       VerticalAlignment="Center" Margin="6,0,10,0">
+                                                                <TextBlock.Style>
+                                                                    <Style TargetType="TextBlock">
+                                                                        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding HasPeople}" Value="False">
+                                                                                <Setter Property="Foreground" Value="{StaticResource WarningBrush}" />
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBlock.Style>
+                                                            </TextBlock>
+                                                            <Border Grid.Column="2" CornerRadius="8" Padding="9,2" VerticalAlignment="Center">
+                                                                <Border.Style>
+                                                                    <Style TargetType="Border">
+                                                                        <Setter Property="Background" Value="#EEF1F6" />
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsComplete}" Value="True">
+                                                                                <Setter Property="Background" Value="{StaticResource SuccessSoftBrush}" />
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Border.Style>
+                                                                <TextBlock Text="{Binding StatusText}" FontSize="12"
+                                                                           Foreground="{StaticResource TextSecondaryBrush}" />
+                                                            </Border>
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+
+                                            <Border Background="{StaticResource WarningSoftBrush}" CornerRadius="8" Padding="10,8"
+                                                    Margin="0,8,0,0"
+                                                    Visibility="{Binding WarningText, Converter={StaticResource NullToVis}}">
+                                                <TextBlock Text="{Binding WarningText}" FontSize="12.5"
+                                                           Foreground="{StaticResource WarningBrush}" />
+                                            </Border>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+            <!-- 右侧状态 -->
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Border Style="{StaticResource Card}" Padding="20">
+                        <StackPanel>
+                            <TextBlock Text="运行状态" Style="{StaticResource CardTitleText}" />
+                            <TextBlock Text="关闭主窗口后程序会隐藏到系统托盘继续运行，不会错过提醒。"
+                                       Style="{StaticResource SecondaryText}" Margin="0,8,0,0" />
+                            <Separator />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="完成检查" Style="{StaticResource SecondaryText}" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding SetupProgressText}" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{StaticResource SuccessBrush}" Margin="8,0,0,0"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                            <ItemsControl ItemsSource="{Binding Checklist}" Margin="0,8,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,5,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Ellipse Width="9" Height="9" VerticalAlignment="Center">
+                                                <Ellipse.Style>
+                                                    <Style TargetType="Ellipse">
+                                                        <Setter Property="Fill" Value="#D5DCE8" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsDone}" Value="True">
+                                                                <Setter Property="Fill" Value="{StaticResource SuccessBrush}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Ellipse.Style>
+                                            </Ellipse>
+                                            <TextBlock Grid.Column="1" Text="{Binding Text}" FontSize="14.5"
+                                                       Margin="10,0,8,0" VerticalAlignment="Center" />
+                                            <Button Grid.Column="2" Content="{Binding ActionText}" FontSize="13"
+                                                    MinHeight="34" MinWidth="80" Padding="10,0"
+                                                    Style="{StaticResource GhostButton}"
+                                                    Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding NavigationKey}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}" Padding="20" Margin="0,14,0,0">
+                        <StackPanel>
+                            <TextBlock Text="常用操作" Style="{StaticResource CardTitleText}" />
+                            <Button Content="重置今日完成状态" Style="{StaticResource SecondaryButton}" Margin="0,14,0,0"
+                                    Command="{Binding ResetTodayCompletionsCommand}" HorizontalAlignment="Stretch" />
+                            <Button Content="系统设置（开机启动 / 数据备份）" Style="{StaticResource GhostButton}" Margin="0,10,0,0"
+                                    Command="{Binding OpenSystemCommand}" HorizontalAlignment="Stretch" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

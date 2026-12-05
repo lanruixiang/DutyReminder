@@ -1,0 +1,130 @@
+<UserControl x:Class="DutyReminder.App.Views.Schedule.SpecialDatesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:DutyReminder.App.ViewModels.Schedule"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:SpecialDatesViewModel}"
+             d:DesignHeight="700" d:DesignWidth="1000">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="440" />
+        </Grid.ColumnDefinitions>
+
+        <Border Style="{StaticResource Card}" Margin="0,0,10,0" Padding="20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="特殊日期" Style="{StaticResource SectionTitleText}" />
+                        <TextBlock Style="{StaticResource SecondaryText}" Margin="0,3,0,0"
+                                   Text="节假日可以停值日，周末可以设为补课日，也可以指定某天的大扫除值日生。" />
+                    </StackPanel>
+                    <Button Content="新增" Style="{StaticResource PrimaryButton}" Command="{Binding NewCommand}"
+                            HorizontalAlignment="Right" VerticalAlignment="Center" MinWidth="120" />
+                </Grid>
+
+                <ScrollViewer Grid.Row="1" Margin="0,16,0,0" VerticalScrollBarVisibility="Auto">
+                    <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="6,6">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Name}" FontSize="15.5" FontWeight="SemiBold" />
+                                        <Border CornerRadius="8" Padding="8,2" Margin="10,0,0,0" VerticalAlignment="Center"
+                                                Background="{StaticResource PrimarySoftBrush}">
+                                            <TextBlock Text="{Binding KindText}" FontSize="11.5"
+                                                       Foreground="{StaticResource PrimaryBrush}" />
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding RangeText}" Style="{StaticResource SecondaryText}" Margin="0,4,0,0" />
+                                    <TextBlock Style="{StaticResource CaptionText}" Margin="0,3,0,0"
+                                               Text="{Binding ScopeText}" />
+                                    <TextBlock Text="{Binding PeopleText}" FontSize="12.5" Margin="0,3,0,0"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               Visibility="{Binding HasPeople, Converter={StaticResource BoolToVis}}" />
+                                    <TextBlock Text="{Binding NoteText}" Style="{StaticResource CaptionText}" Margin="0,3,0,0"
+                                               TextWrapping="Wrap"
+                                               Visibility="{Binding HasNote, Converter={StaticResource BoolToVis}}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <Border Style="{StaticResource Card}" Padding="22">
+                <StackPanel>
+                    <TextBlock Text="{Binding EditorTitle}" Style="{StaticResource CardTitleText}" />
+
+                    <TextBlock Text="类型" Style="{StaticResource FieldLabelText}" Margin="0,16,0,6" />
+                    <ComboBox ItemsSource="{Binding KindOptions}" DisplayMemberPath="Label"
+                              SelectedValuePath="Value" SelectedValue="{Binding EditKind, Mode=TwoWay}" />
+
+                    <TextBlock Text="名称（例如：国庆节、大扫除、周六补课）" Style="{StaticResource FieldLabelText}"
+                               Margin="0,14,0,6" />
+                    <TextBox Text="{Binding EditName, UpdateSourceTrigger=PropertyChanged}" MaxLength="24" />
+
+                    <TextBlock Text="开始日期" Style="{StaticResource FieldLabelText}" Margin="0,14,0,6" />
+                    <DatePicker SelectedDate="{Binding EditStart, Mode=TwoWay}" />
+
+                    <CheckBox Content="连续多天" IsChecked="{Binding IsMultiDay}" Margin="0,12,0,0" />
+
+                    <StackPanel Visibility="{Binding IsMultiDay, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="结束日期" Style="{StaticResource FieldLabelText}" Margin="0,12,0,6" />
+                        <DatePicker SelectedDate="{Binding EditEnd, Mode=TwoWay}" />
+                    </StackPanel>
+
+                    <StackPanel Visibility="{Binding ShowScope, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="适用时间段" Style="{StaticResource FieldLabelText}" Margin="0,14,0,6" />
+                        <ComboBox ItemsSource="{Binding ScopeOptions}" DisplayMemberPath="Label"
+                                  SelectedItem="{Binding SelectedScope, Mode=TwoWay}" />
+                    </StackPanel>
+
+                    <StackPanel Visibility="{Binding IsSpecialDuty, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="当天值日生" Style="{StaticResource FieldLabelText}" Margin="0,14,0,6" />
+                        <ItemsControl ItemsSource="{Binding PersonChips}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox Content="{Binding Name}" IsChecked="{Binding IsSelected}"
+                                              Style="{StaticResource ChipCheckBox}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+
+                    <TextBlock Text="备注（可选）" Style="{StaticResource FieldLabelText}" Margin="0,14,0,6" />
+                    <TextBox Text="{Binding EditNote, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource MultilineTextBox}" Height="70" MaxLength="200" />
+
+                    <Border Style="{StaticResource SoftCard}" Margin="0,14,0,0" Padding="12,9"
+                            Visibility="{Binding ValidationText, Converter={StaticResource NullToVis}}">
+                        <TextBlock Text="{Binding ValidationText}" FontSize="12.5"
+                                   Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" />
+                    </Border>
+
+                    <Grid Margin="0,18,0,0">
+                        <Button Content="保存" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left"
+                                MinWidth="140" Command="{Binding SaveCommand}" />
+                        <Button Content="删除" Style="{StaticResource DangerButton}" HorizontalAlignment="Right"
+                                MinWidth="110" Command="{Binding DeleteCommand}" IsEnabled="{Binding HasSelection}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

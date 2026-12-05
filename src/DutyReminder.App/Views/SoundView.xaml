@@ -1,0 +1,98 @@
+<UserControl x:Class="DutyReminder.App.Views.SoundView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:DutyReminder.App.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:SoundViewModel}"
+             d:DesignHeight="700" d:DesignWidth="1000">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource Card}" Padding="24" Margin="0,0,10,0"
+                    VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="提醒音效" Style="{StaticResource SectionTitleText}" />
+                    <TextBlock Text="提醒窗口弹出时可以播放提示音，提醒老师和值日生。"
+                               Style="{StaticResource SecondaryText}" Margin="0,4,0,16" />
+
+                    <TextBlock Text="应用范围" Style="{StaticResource FieldLabelText}" />
+                    <ComboBox ItemsSource="{Binding Scopes}" SelectedItem="{Binding SelectedScope, Mode=TwoWay}"
+                              DisplayMemberPath="Label" />
+                    <TextBlock Text="{Binding ScopeHint}" Style="{StaticResource CaptionText}" Margin="0,6,0,0" />
+
+                    <CheckBox Content="开启提醒音效" IsChecked="{Binding Enabled}" Margin="0,18,0,0" />
+
+                    <TextBlock Text="音效文件" Style="{StaticResource FieldLabelText}" Margin="0,16,0,6" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Text="{Binding FilePath, UpdateSourceTrigger=LostFocus}" IsReadOnly="True"
+                                 Foreground="{StaticResource TextSecondaryBrush}" />
+                        <Button Grid.Column="1" Content="浏览" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"
+                                Command="{Binding BrowseCommand}" MinWidth="86" />
+                        <Button Grid.Column="2" Content="默认" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
+                                Command="{Binding UseDefaultCommand}" MinWidth="70" />
+                    </Grid>
+                    <TextBlock Text="{Binding StatusText}" Style="{StaticResource CaptionText}" Margin="0,6,0,0" />
+                    <TextBlock Text="{Binding SupportedFormats}" Style="{StaticResource CaptionText}" Margin="0,2,0,0" />
+
+                    <TextBlock Text="音量" Style="{StaticResource FieldLabelText}" Margin="0,16,0,0" />
+                    <Grid>
+                        <Slider Minimum="0" Maximum="100" Value="{Binding Volume}" VerticalAlignment="Center"
+                                Margin="0,0,70,0" />
+                        <TextBlock Text="{Binding VolumeText}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                   FontSize="15" FontWeight="SemiBold" />
+                    </Grid>
+
+                    <TextBlock Text="播放方式" Style="{StaticResource FieldLabelText}" Margin="0,16,0,6" />
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton Content="弹出时播放一次" IsChecked="{Binding PlayOnce}" GroupName="PlayMode"
+                                     MinHeight="38" Margin="0,0,20,0" />
+                        <RadioButton Content="循环播放" IsChecked="{Binding PlayLoop}" GroupName="PlayMode" MinHeight="38" />
+                    </StackPanel>
+
+                    <StackPanel Visibility="{Binding ShowLoopInterval, Converter={StaticResource BoolToVis}}" Margin="0,12,0,0">
+                        <TextBlock Text="循环间隔（秒，0 表示连续播放）" Style="{StaticResource FieldLabelText}" />
+                        <Slider Minimum="0" Maximum="60" Value="{Binding LoopIntervalSeconds}" IsSnapToTickEnabled="True"
+                                TickFrequency="1" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                        <Button Content="试听" Style="{StaticResource PrimaryButton}" Command="{Binding TestCommand}"
+                                MinWidth="120" Margin="0,0,10,0" />
+                        <Button Content="停止播放" Style="{StaticResource SecondaryButton}" Command="{Binding StopCommand}"
+                                MinWidth="120" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                <Border Style="{StaticResource Card}" Padding="22">
+                    <StackPanel>
+                        <TextBlock Text="音效说明" Style="{StaticResource CardTitleText}" />
+                        <TextBlock Style="{StaticResource SecondaryText}" Margin="0,8,0,0"
+                                   Text="• 提醒窗口被最小化后会自动停止播放音效，不会持续打扰课堂。&#10;• 音效播放不会阻塞界面操作。&#10;• 如果音频文件被删除或损坏，程序会自动改用系统提示音，不会崩溃。&#10;• 每个时间段可以单独设置音效，例如只在「早晨」播放。" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SoftCard}" Padding="18" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="如何准备自己的提示音" Style="{StaticResource CardTitleText}" FontSize="15" />
+                        <TextBlock Style="{StaticResource CaptionText}" Margin="0,6,0,0"
+                                   Text="可以把喜欢的音乐裁剪成 3-10 秒，保存为 MP3 或 WAV，然后点击「浏览」选择该文件。建议使用音量适中的铃声，避免惊吓学生。" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

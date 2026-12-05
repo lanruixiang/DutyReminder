@@ -1,0 +1,169 @@
+<UserControl x:Class="DutyReminder.App.Views.TasksView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:DutyReminder.App.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:TasksViewModel}"
+             d:DesignHeight="700" d:DesignWidth="1000">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="440" />
+        </Grid.ColumnDefinitions>
+
+        <Border Style="{StaticResource Card}" Margin="0,0,10,0" Padding="20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="卫生任务" Style="{StaticResource SectionTitleText}" />
+                        <TextBlock Text="{Binding SummaryText}" Style="{StaticResource SecondaryText}" Margin="0,3,0,0" />
+                    </StackPanel>
+                    <Button Content="新建任务" Style="{StaticResource PrimaryButton}" Command="{Binding NewCommand}"
+                            HorizontalAlignment="Right" VerticalAlignment="Center" MinWidth="130" />
+                </Grid>
+
+                <ScrollViewer Grid.Row="1" Margin="0,16,0,0" VerticalScrollBarVisibility="Auto">
+                    <ListBox ItemsSource="{Binding Tasks}" SelectedItem="{Binding SelectedTask, Mode=TwoWay}"
+                             ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Height="62" Margin="6,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" />
+                                            <Border Background="{StaticResource PrimarySoftBrush}" CornerRadius="8" Padding="8,1"
+                                                    Margin="10,2,0,0" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding PeriodName}" FontSize="11.5"
+                                                           Foreground="{StaticResource PrimaryBrush}" />
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding AssigneeText}" Style="{StaticResource CaptionText}"
+                                                   Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <Border Grid.Column="1" CornerRadius="9" Padding="10,3" VerticalAlignment="Center">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="{StaticResource SuccessSoftBrush}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsEnabled}" Value="False">
+                                                        <Setter Property="Background" Value="#EEF1F6" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <TextBlock Text="{Binding StatusText}" FontSize="12">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsEnabled}" Value="False">
+                                                            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </ScrollViewer>
+
+                <TextBlock Grid.Row="2" Text="{Binding HintText}" Style="{StaticResource SecondaryText}" Margin="0,10,0,0" />
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Style="{StaticResource Card}" Padding="22">
+                    <StackPanel>
+                        <TextBlock Text="{Binding EditorTitle}" Style="{StaticResource CardTitleText}" />
+
+                        <TextBlock Text="任务名称" Style="{StaticResource FieldLabelText}" Margin="0,18,0,6" />
+                        <TextBox Text="{Binding EditName, UpdateSourceTrigger=PropertyChanged}" MaxLength="20" />
+
+                        <TextBlock Text="任务说明（可选）" Style="{StaticResource FieldLabelText}" Margin="0,14,0,6" />
+                        <TextBox Text="{Binding EditDescription, UpdateSourceTrigger=PropertyChanged}" MaxLength="80" />
+
+                        <TextBlock Text="所属提醒时间段" Style="{StaticResource FieldLabelText}" Margin="0,14,0,6" />
+                        <ComboBox ItemsSource="{Binding Periods}" SelectedItem="{Binding EditPeriod, Mode=TwoWay}"
+                                  DisplayMemberPath="Name" />
+
+                        <TextBlock Text="值日生来源" Style="{StaticResource FieldLabelText}" Margin="0,16,0,6" />
+                        <RadioButton Content="使用当天值日规则计算的值日生（推荐）" IsChecked="{Binding UseRuleAssignment}"
+                                     GroupName="Assignment" Margin="0,0,0,6" MinHeight="36" />
+                        <RadioButton Content="固定指定值日生（不随规则变化）" IsChecked="{Binding UseExplicitAssignment}"
+                                     GroupName="Assignment" MinHeight="36" />
+
+                        <Border Style="{StaticResource SoftCard}" Margin="0,10,0,0" Padding="12"
+                                Visibility="{Binding ShowAssigneePicker, Converter={StaticResource BoolToVis}}">
+                            <StackPanel>
+                                <TextBlock Text="选择值日生" Style="{StaticResource FieldLabelText}" />
+                                <ItemsControl ItemsSource="{Binding AssigneeChips}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <CheckBox Content="{Binding Name}" IsChecked="{Binding IsSelected}"
+                                                      Style="{StaticResource ChipCheckBox}" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <Button Content="去人员管理添加值日生" Style="{StaticResource GhostButton}"
+                                        Command="{Binding AddPersonCommand}" HorizontalAlignment="Left" MinHeight="36"
+                                        FontSize="13.5" />
+                            </StackPanel>
+                        </Border>
+
+                        <CheckBox Content="启用该任务" IsChecked="{Binding EditEnabled}" Margin="0,18,0,0" />
+
+                        <Grid Margin="0,20,0,0">
+                            <Button Content="保存" Style="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}"
+                                    HorizontalAlignment="Left" MinWidth="130" />
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Content="上移" Style="{StaticResource GhostButton}" Command="{Binding MoveUpCommand}"
+                                        MinWidth="60" Margin="0,0,6,0" />
+                                <Button Content="下移" Style="{StaticResource GhostButton}" Command="{Binding MoveDownCommand}"
+                                        MinWidth="60" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Separator />
+
+                        <Grid>
+                            <Button Content="停用 / 启用" Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding ToggleEnabledCommand}" HorizontalAlignment="Left" MinWidth="130" />
+                            <Button Content="删除任务" Style="{StaticResource DangerButton}" Command="{Binding DeleteCommand}"
+                                    HorizontalAlignment="Right" MinWidth="120" IsEnabled="{Binding CanDelete}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Padding="22" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="说明" Style="{StaticResource CardTitleText}" />
+                        <TextBlock Style="{StaticResource SecondaryText}" Margin="0,8,0,0"
+                                   Text="每个提醒时间段可以有完全不同的任务集合。&#10;同一任务也可以设置固定值日生，例如「倒垃圾」永远由某位同学负责。&#10;各时间段的完成状态互相独立，互不影响。" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

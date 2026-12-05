@@ -1,0 +1,55 @@
+# ---------------------------------------------------------------------------
+# 值日提醒助手（DutyReminder）  .gitignore
+# ---------------------------------------------------------------------------
+
+# --- 构建输出 ---
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+artifacts/
+*.user
+*.suo
+*.userossc
+*.sln.docstates
+.vs/
+.vscode/
+*.cache
+project.lock.json
+project.assets.json
+*.nuget.props
+*.nuget.targets
+
+# --- 发布 / 打包输出 ---
+# 由 scripts/publish.ps1 生成（解压后约 158 MB、ZIP 约 65 MB），可随时重新生成，不入库
+dist/
+
+# --- 运行期数据（本机测试用） ---
+# 正式数据在 %LOCALAPPDATA%\DutyReminder，只有把 DUTYREMINDER_DATA_DIR 指向仓库时才会出现在这里
+data.json
+data.bak.json
+data.corrupt-*.json
+backups/
+logs/
+
+# --- 测试与临时文件 ---
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+*.tmp
+*.bak
+*.pdb
+~$*
+shots/
+*.log
+
+# --- 操作系统与编辑器 ---
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+.idea/
