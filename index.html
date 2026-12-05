@@ -187,7 +187,7 @@
 
   /* ---------- 下载 ---------- */
   #download{padding-top:84px}
-  .download-head{text-align:center;max-width:720px;margin:0 auto 46px}
+  .download-head{text-align:center;max-width:800px;margin:0 auto 46px}
   .download-head p{margin:0 auto;color:var(--ink-2)}
   .download-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:920px;margin:0 auto}
   .dl-card{
@@ -446,9 +446,7 @@
           <span class="dl-tag">推荐 · GitHub</span>
           <h3>GitHub Releases</h3>
           <p>从 GitHub 下载最新发布包 <code>DutyReminder_v1.0.0.zip</code>，速度快、版本可追溯。</p>
-          <!-- TODO: 部署前把 href="#" 替换为 GitHub Release 下载链接，例如
-               https://github.com/lanruixiang/DutyReminder/releases/download/v1.0.0/DutyReminder_v1.0.0.zip -->
-          <a class="dl-btn" href="#">
+          <a class="dl-btn" href="https://github.com/lanruixiang/DutyReminder/releases/download/v1.0.0/DutyReminder_v1.0.0.zip" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
             从 GitHub 下载
           </a>
@@ -458,18 +456,15 @@
         <!-- 网盘下载 -->
         <article class="dl-card baidu">
           <span class="dl-tag">国内高速</span>
-          <h3>网盘下载</h3>
+          <h3>蓝奏云网盘</h3>
           <p>通过网盘获取同一个发布包，适合校园网络或无法访问 GitHub 的情况。</p>
-          <!-- TODO: 部署前把 href="#" 替换为网盘分享链接（可另加提取码提示） -->
-          <a class="dl-btn" href="#">
+          <a class="dl-btn" href="https://wwasg.lanzoup.com/ignbi4iiteih" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16a3 3 0 0 0 .5-5.96A6 6 0 0 0 9 8.5 4.5 4.5 0 0 0 4 17Z"/><path d="M12 12v6"/><path d="m9 15 3 3 3-3"/></svg>
             从网盘下载
           </a>
-          <p class="dl-note">如页面提示提取码，会在后续补充说明。</p>
+          <p class="dl-note">提取码：<code>8i4g</code>，点击按钮后按提示输入。</p>
         </article>
       </div>
-
-      <p class="placeholder-hint">当前为预览版本：两个下载按钮均为空链接占位，正式部署前会填写实际地址。</p>
     </div>
   </section>
 
